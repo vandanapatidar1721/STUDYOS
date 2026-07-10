@@ -1,0 +1,4 @@
+insert into public.subjects(user_id,name,description,color,icon,progress,target_hours) select auth.uid(),'Biology','Cell biology, anatomy, and weekly review blocks.','#14b8a6','Microscope',45,60 where auth.uid() is not null;
+insert into public.tasks(user_id,title,description,status,priority,estimated_minutes,deadline,category,labels) select auth.uid(),'Review lecture notes','Summarize the week.','todo','high',45,now()+interval '1 day','Study',array['review','focus'] where auth.uid() is not null;
+insert into public.goals(user_id,title,description,type,target_value,current_value,unit,deadline) select auth.uid(),'Study 20 hours this month','Build consistent deep work blocks.','monthly',20,6,'hours',current_date+21 where auth.uid() is not null;
+insert into public.habits(user_id,name,description,frequency,target_count,color) select auth.uid(),'Daily review','Review notes for at least 20 minutes.','daily',1,'#f97316' where auth.uid() is not null;
